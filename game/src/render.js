@@ -4,6 +4,7 @@
 import { CONFIG } from './config.js';
 import { changePct } from './market.js';
 import { currentValue, currentWord, finalSummary } from './game.js';
+import { isWord } from './validate.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -46,6 +47,11 @@ function renderWord(game) {
   if (value === null) {
     $('nilai-kata').textContent = 'Klik huruf di rak, atau ketik di keyboard.';
     $('nilai-kata').className = 'nilai-kata';
+  } else if (word.length >= CONFIG.minWordLength && !isWord(word)) {
+    // Jangan tampilkan rincian harga untuk kata yang bukan kata (M2):
+    // harganya tidak akan pernah dibayar, jadi menampilkannya menipu.
+    $('nilai-kata').textContent = `"${word}" bukan kata yang dikenal pasar.`;
+    $('nilai-kata').className = 'nilai-kata ada';
   } else {
     const perHuruf = value.letters.map((entry) => `${entry.letter}=${entry.price}`).join(' + ');
     $('nilai-kata').innerHTML = `${perHuruf} &nbsp;×${value.multiplier} &nbsp;=&nbsp; <b>${koin(value.total)} koin</b>`;
@@ -64,12 +70,18 @@ function renderReceipt(game) {
   const rows = receipt.letters
     .map((entry) => `<tr><td>${entry.letter}</td><td>${entry.price} koin</td></tr>`)
     .join('');
+  // Baris bonus disembunyikan bila bonusnya 0 (M1): "Bonus kata 3 huruf
+  // (×1) +0 koin" hanya menambah baris tanpa informasi.
+  const bonus = receipt.total - receipt.sum;
+  const bonusRow = bonus > 0
+    ? `<tr><td>Bonus kata ${receipt.word.length} huruf (×${receipt.multiplier})</td><td>+${bonus} koin</td></tr>`
+    : '';
   $('struk').innerHTML = `
     <h3>STRUK PENJUALAN</h3>
     <p class="struk-kata">${receipt.word}</p>
     <table>${rows}
       <tr><td>Jumlah huruf</td><td>${receipt.sum} koin</td></tr>
-      <tr><td>Bonus kata ${receipt.word.length} huruf (×${receipt.multiplier})</td><td>+${receipt.total - receipt.sum} koin</td></tr>
+      ${bonusRow}
       <tr class="total"><td>DIBAYAR</td><td>${koin(receipt.total)} koin</td></tr>
     </table>
     <p class="struk-catatan">Huruf yang terjual naik harganya.</p>`;

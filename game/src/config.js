@@ -2,9 +2,12 @@
 // Ubah angka di sini untuk menyeimbangkan ekonomi; logika di market.js,
 // rack.js, validate.js dan game.js hanya membaca dari sini.
 export const CONFIG = {
-  // Modal awal dan target akhir (koin).
+  // Modal awal dan target akhir (koin). Target 650: setelah perbaikan P1
+  // (huruf terjual naik min +1) dan P4 (rak kadang dibibit kata panjang),
+  // autopilot serakah menang 169/300 (56%) dan ceroboh 13/300 (4,3%) —
+  // setara desain awal (53% / 3,7%) pada target 500.
   startCapital: 100,
-  targetCapital: 500,
+  targetCapital: 650,
   // Jumlah hari pasar dalam satu permainan.
   days: 5,
   // Huruf di rak setiap pagi, dan batas aksi per hari.

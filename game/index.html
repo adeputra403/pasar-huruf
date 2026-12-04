@@ -9,79 +9,79 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; background: #0e1a2b; color: #f2f5f7;
     font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
-  body { padding: 0 28px 12px; }
+  body { padding: 0 24px 4px; }
   h1, h2, h3, p { margin: 0; }
   button { font-family: inherit; cursor: pointer; }
   .layar { max-width: 1240px; margin: 0 auto; }
 
   /* ---- Bilah atas ---- */
-  header { display: flex; align-items: center; gap: 24px; padding: 10px 0 8px; }
-  .logo { font-size: 40px; font-weight: 900; letter-spacing: 1px; color: #f5c542; }
-  .logo small { display: block; font-size: 15px; font-weight: 600; color: #9fb3c8; letter-spacing: 3px; }
+  header { display: flex; align-items: center; gap: 20px; padding: 4px 0 4px; }
+  .logo { font-size: 30px; font-weight: 900; letter-spacing: 1px; color: #f5c542; }
+  .logo small { display: block; font-size: 13px; font-weight: 600; color: #9fb3c8; letter-spacing: 3px; }
   .stat { margin-left: auto; display: flex; gap: 18px; align-items: center; }
-  .stat .kotak { background: #16283f; border: 2px solid #2a4258; border-radius: 10px; padding: 8px 16px; text-align: center; }
+  .stat .kotak { background: #16283f; border: 2px solid #2a4258; border-radius: 10px; padding: 5px 10px; text-align: center; }
   .stat .kotak .label { font-size: 12px; letter-spacing: 2px; color: #9fb3c8; }
-  .stat .kotak .nilai { font-size: 28px; font-weight: 800; }
+  .stat .kotak .nilai { font-size: 22px; font-weight: 800; }
   .target-wrap { width: 260px; }
-  .bar-luar { background: #16283f; border: 2px solid #2a4258; border-radius: 8px; height: 26px; overflow: hidden; }
-  .bar-dalam { background: #2fd27d; height: 100%; color: #06210f; font-weight: 800; font-size: 15px;
-    line-height: 22px; text-align: center; min-width: 34px; transition: width .3s; }
+  .bar-luar { background: #16283f; border: 2px solid #2a4258; border-radius: 8px; height: 22px; overflow: hidden; }
+  .bar-dalam { background: #2fd27d; height: 100%; color: #06210f; font-weight: 800; font-size: 14px;
+    line-height: 18px; text-align: center; min-width: 34px; transition: width .3s; }
   .sub-stat { font-size: 14px; color: #9fb3c8; margin-top: 4px; text-align: right; }
 
   /* ---- Berita pasar ---- */
-  .berita { background: #f5c542; color: #241a00; font-weight: 700; font-size: 18px;
-    border-radius: 10px; padding: 8px 18px; margin: 4px 0 10px; }
+  .berita { background: #f5c542; color: #241a00; font-weight: 700; font-size: 15px;
+    border-radius: 10px; padding: 5px 12px; margin: 2px 0 6px; }
 
   /* ---- Papan pasar ---- */
-  .panel { background: #16283f; border: 2px solid #2a4258; border-radius: 12px; padding: 12px 18px; }
-  .panel h2 { font-size: 19px; letter-spacing: 2px; color: #9fb3c8; margin-bottom: 8px; }
+  .panel { background: #16283f; border: 2px solid #2a4258; border-radius: 12px; padding: 6px 12px; }
+  .panel h2 { font-size: 16px; letter-spacing: 2px; color: #9fb3c8; margin-bottom: 4px; }
   .panel h2 b { color: #f2f5f7; }
-  #papan-pasar { display: grid; grid-template-columns: repeat(13, 1fr); gap: 8px; }
-  .kartu-huruf { background: #0e1a2b; border: 2px solid #2a4258; border-radius: 8px; padding: 5px 4px 4px;
+  #papan-pasar { display: grid; grid-template-columns: repeat(13, 1fr); gap: 6px; }
+  .kartu-huruf { background: #0e1a2b; border: 2px solid #2a4258; border-radius: 8px; padding: 3px 2px 2px;
     color: #f2f5f7; text-align: center; }
   .kartu-huruf:hover { border-color: #f5c542; }
-  .kartu-huruf .huruf { display: block; font-size: 26px; font-weight: 900; line-height: 1; }
-  .kartu-huruf .harga { display: block; font-size: 18px; font-weight: 800; color: #f5c542; margin-top: 1px; }
-  .kartu-huruf .ubah { display: block; font-size: 13px; font-weight: 700; margin-top: 1px; }
+  .kartu-huruf .huruf { display: block; font-size: 20px; font-weight: 900; line-height: 1; }
+  .kartu-huruf .harga { display: block; font-size: 14px; font-weight: 800; color: #f5c542; margin-top: 1px; line-height: 1.15; }
+  .kartu-huruf .ubah { display: block; font-size: 11px; font-weight: 700; margin-top: 1px; line-height: 1.15; }
   .kartu-huruf.naik .ubah { color: #2fd27d; }
   .kartu-huruf.turun .ubah { color: #ff6b6b; }
   .kartu-huruf.tetap .ubah { color: #9fb3c8; }
-  .petunjuk { font-size: 14px; color: #9fb3c8; margin-top: 8px; }
+  .petunjuk { font-size: 13px; color: #9fb3c8; margin-top: 2px; }
 
   /* ---- Area main ---- */
-  .area-main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; margin-top: 12px; }
-  #rak { display: flex; flex-wrap: wrap; gap: 8px; min-height: 78px; }
-  .ubin { width: 66px; height: 76px; font-size: 38px; font-weight: 900; color: #0e1a2b;
+  .area-main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; margin-top: 8px; }
+  #rak { display: flex; flex-wrap: wrap; gap: 6px; min-height: 68px; }
+  .ubin { width: 58px; height: 66px; font-size: 32px; font-weight: 900; color: #0e1a2b;
     background: #f5c542; border: none; border-radius: 10px; position: relative; }
   .ubin:hover { background: #ffd95e; }
-  .ubin .ubin-harga { position: absolute; right: 6px; bottom: 4px; font-size: 15px; font-weight: 800; color: #5a4300; }
+  .ubin .ubin-harga { position: absolute; right: 6px; bottom: 4px; font-size: 14px; font-weight: 800; color: #5a4300; }
   .rak-kosong { font-size: 18px; color: #9fb3c8; align-self: center; }
-  .kata-area { margin-top: 10px; }
-  #kata { font-size: 50px; font-weight: 900; letter-spacing: 6px; min-height: 60px; color: #f5c542; }
-  .nilai-kata { font-size: 20px; color: #9fb3c8; min-height: 28px; }
+  .kata-area { margin-top: 6px; }
+  #kata { font-size: 40px; font-weight: 900; letter-spacing: 6px; min-height: 48px; color: #f5c542; }
+  .nilai-kata { font-size: 18px; color: #9fb3c8; min-height: 22px; }
   .nilai-kata.ada { color: #f2f5f7; }
-  .nilai-kata b { color: #2fd27d; font-size: 24px; }
-  .tombol-bar { display: flex; gap: 12px; margin-top: 10px; }
-  .tombol { font-size: 20px; font-weight: 800; border: none; border-radius: 10px; padding: 11px 20px; }
+  .nilai-kata b { color: #2fd27d; font-size: 22px; }
+  .tombol-bar { display: flex; gap: 12px; margin-top: 6px; }
+  .tombol { font-size: 18px; font-weight: 800; border: none; border-radius: 10px; padding: 8px 14px; }
   .tombol:disabled { opacity: .45; cursor: default; }
   #tombol-jual { background: #2fd27d; color: #06210f; }
   #tombol-hapus { background: #2a4258; color: #f2f5f7; }
   #tombol-tutup { background: #f5c542; color: #241a00; margin-left: auto; }
   #galat { display: none; background: #5a1f1f; border: 2px solid #ff6b6b; color: #ffd7d7;
-    font-size: 18px; font-weight: 700; border-radius: 8px; padding: 8px 14px; margin-top: 10px; }
-  .kontrol { font-size: 14px; color: #9fb3c8; margin-top: 10px; }
+    font-size: 16px; font-weight: 700; border-radius: 8px; padding: 6px 12px; margin-top: 8px; }
+  .kontrol { font-size: 14px; color: #9fb3c8; margin-top: 8px; }
 
   /* ---- Struk & log ---- */
-  #struk h3 { font-size: 20px; letter-spacing: 2px; color: #9fb3c8; }
-  .struk-kata { font-size: 34px; font-weight: 900; color: #f5c542; letter-spacing: 3px; margin: 6px 0; }
-  #struk table { width: 100%; border-collapse: collapse; font-size: 17px; }
-  #struk td { padding: 4px 2px; border-bottom: 1px solid #2a4258; }
+  #struk h3 { font-size: 16px; letter-spacing: 2px; color: #9fb3c8; }
+  .struk-kata { font-size: 24px; font-weight: 900; color: #f5c542; letter-spacing: 3px; margin: 0; }
+  #struk table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  #struk td { padding: 2px 2px; border-bottom: 1px solid #2a4258; }
   #struk td:last-child { text-align: right; font-weight: 700; }
-  #struk tr.total td { font-size: 22px; color: #2fd27d; border-bottom: none; padding-top: 8px; }
-  .struk-kosong { font-size: 18px; color: #9fb3c8; line-height: 1.5; }
-  .struk-catatan { font-size: 15px; color: #9fb3c8; margin-top: 10px; }
-  #log-jual { list-style: none; padding: 0; margin: 8px 0 0; font-size: 18px; }
-  #log-jual li { padding: 5px 0; border-bottom: 1px solid #2a4258; }
+  #struk tr.total td { font-size: 18px; color: #2fd27d; border-bottom: none; padding-top: 4px; }
+  .struk-kosong { font-size: 16px; color: #9fb3c8; line-height: 1.5; }
+  .struk-catatan { font-size: 13px; color: #9fb3c8; margin-top: 2px; }
+  #log-jual { list-style: none; padding: 0; margin: 4px 0 0; font-size: 15px; }
+  #log-jual li { padding: 2px 0; border-bottom: 1px solid #2a4258; }
   #log-jual li:last-child { border-bottom: none; }
 
   /* ---- Layar judul ---- */
@@ -134,10 +134,10 @@
     <div class="kartu"><div class="nomor">2</div><h3>Harga bergerak</h3>
       <p>Huruf yang terjual naik harganya karena permintaan. Huruf langka Q, X, Z paling mahal. Tiap malam pasar bergerak lagi — baca beritanya.</p></div>
     <div class="kartu"><div class="nomor">3</div><h3>Capai target</h3>
-      <p>Beli huruf untuk melengkapi kata mahal. Kumpulkan modal <b>500 koin</b> dari modal awal 100 koin dalam <b>5 hari</b> pasar.</p></div>
+      <p>Beli huruf untuk melengkapi kata mahal. Kumpulkan modal <b>650 koin</b> dari modal awal 100 koin dalam <b>5 hari</b> pasar.</p></div>
   </div>
   <button id="tombol-mulai" class="tombol">▶ MULAI DAGANG</button>
-  <p class="kontrol">Klik huruf di rak atau ketik di keyboard · Enter = jual kata · Backspace = hapus huruf · H = tutup hari</p>
+  <p class="kontrol">Klik huruf di rak atau ketik di keyboard · Enter = jual kata · Backspace = hapus huruf</p>
   <p id="judul-harga"></p>
 </section>
 
@@ -149,7 +149,7 @@
       <div class="kotak"><div class="label" id="label-hari">HARI 1 / 5</div><div class="nilai" id="label-modal">100 koin</div></div>
       <div class="target-wrap">
         <div class="bar-luar"><div class="bar-dalam" id="bar-target" style="width:20%">20%</div></div>
-        <div class="sub-stat"><span id="label-target">Target 500</span> · <span id="label-jual"></span></div>
+        <div class="sub-stat"><span id="label-target">Target 650</span> · <span id="label-jual"></span></div>
       </div>
     </div>
   </header>
@@ -171,14 +171,14 @@
       <div class="tombol-bar">
         <button class="tombol" id="tombol-jual">JUAL KATA ⏎</button>
         <button class="tombol" id="tombol-hapus">HAPUS ⌫</button>
-        <button class="tombol" id="tombol-tutup">TUTUP HARI (H)</button>
+        <button class="tombol" id="tombol-tutup">TUTUP HARI</button>
       </div>
       <p id="galat"></p>
-      <p class="kontrol">Maksimal 3 penjualan dan 2 pembelian per hari. Kata minimal 3 huruf dan harus ada di daftar kata Indonesia.</p>
+      <p class="kontrol">Maksimal 3 penjualan dan 2 pembelian per hari. Kata minimal 3 huruf dan harus ada di daftar kata Indonesia. Esc = batalkan kata.</p>
     </div>
     <div>
       <div class="panel" id="struk"></div>
-      <div class="panel" style="margin-top:12px">
+      <div class="panel" style="margin-top:8px">
         <h2>PENJUALAN HARI INI</h2>
         <ul id="log-jual"></ul>
       </div>

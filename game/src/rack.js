@@ -27,11 +27,26 @@ function drawRack(size, random) {
 }
 
 /**
- * Bagikan satu rak: undi berulang sampai ada kata yang bisa dirangkai.
- * Bila setelah sekian kali tidak ada, paksa masukkan huruf-huruf dari satu
- * kata acak — rak yang tidak bisa dimainkan tidak pernah dibagikan.
+ * Kata panjang (7–8 huruf) untuk pembibitan rak: rak acak hampir tidak
+ * pernah mengandung kata 7–8 huruf (P4), jadi kadang rak sengaja dibangun
+ * dari satu kata panjang.
+ */
+const LONG_WORDS = WORDS.filter((word) => word.length >= 7);
+
+/**
+ * Bagikan satu rak: kadang (35%) bangun rak dari satu kata panjang supaya
+ * kata 7–8 huruf benar-benar bisa dimainkan; selebihnya undi berulang
+ * sampai ada kata yang bisa dirangkai. Bila setelah sekian kali tidak ada,
+ * paksa masukkan huruf-huruf dari satu kata acak — rak yang tidak bisa
+ * dimainkan tidak pernah dibagikan.
  */
 export function dealRack(size, random) {
+  if (random() < 0.15 && LONG_WORDS.length > 0) {
+    const word = LONG_WORDS[Math.floor(random() * LONG_WORDS.length)];
+    const rack = word.toUpperCase().split('');
+    while (rack.length < size) rack.push(drawLetter(random));
+    return rack;
+  }
   for (let attempt = 0; attempt < 60; attempt += 1) {
     const rack = drawRack(size, random);
     if (bestWordFrom(rack, CONFIG.initialPrices) !== null) return rack;

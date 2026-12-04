@@ -29,7 +29,10 @@ export function afterSale(prices, usedLetters, random) {
   const after = { ...prices };
   for (const letter of Object.keys(after)) {
     if (usedLetters.includes(letter)) {
-      after[letter] = movePrice(after[letter], CONFIG.soldLetterRisePct);
+      // Kenaikan minimal +1 koin supaya selalu terlihat (P1): +8% dari
+      // harga 4 dibulatkan jadi 4 (tidak naik), padahal struk dan aturan
+      // menjanjikan "huruf yang terjual naik harganya".
+      after[letter] = Math.max(movePrice(after[letter], CONFIG.soldLetterRisePct), after[letter] + 1);
     } else {
       const drift = (random() * 2 - 1) * CONFIG.idleDriftPct;
       after[letter] = movePrice(after[letter], drift);
