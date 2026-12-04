@@ -85,25 +85,29 @@
   #log-jual li:last-child { border-bottom: none; }
 
   /* ---- Layar judul ---- */
-  #layar-judul { text-align: center; padding-top: 48px; }
+  #layar-judul { text-align: center; padding-top: 16px; }
+  .judul-hero { display: flex; align-items: center; justify-content: center; gap: 28px; }
+  .judul-hero .judul-teks { text-align: center; }
+  .maskot-judul { width: 168px; height: auto; flex: none; }
+  .maskot-akhir { display: block; width: 110px; height: auto; margin: 0 auto 10px; }
   #layar-judul h1 { font-size: 92px; font-weight: 900; color: #f5c542; letter-spacing: 2px; line-height: 1; }
   #layar-judul .tagline { font-size: 30px; font-weight: 700; margin-top: 12px; }
   #layar-judul .tagline span { color: #2fd27d; }
-  .aturan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 36px auto 0; max-width: 1100px; text-align: left; }
+  .aturan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px auto 0; max-width: 1100px; text-align: left; }
   .aturan .kartu { background: #16283f; border: 2px solid #2a4258; border-radius: 12px; padding: 20px; }
   .aturan .nomor { font-size: 40px; font-weight: 900; color: #f5c542; }
   .aturan h3 { font-size: 24px; margin: 6px 0; }
   .aturan p { font-size: 19px; line-height: 1.45; color: #c8d6e2; }
-  #tombol-mulai { margin-top: 36px; font-size: 30px; font-weight: 900; background: #2fd27d; color: #06210f;
+  #tombol-mulai { margin-top: 28px; font-size: 30px; font-weight: 900; background: #2fd27d; color: #06210f;
     border: none; border-radius: 12px; padding: 18px 44px; }
-  #layar-judul .kontrol { font-size: 18px; margin-top: 22px; }
-  #judul-harga { margin-top: 30px; font-size: 22px; font-weight: 800; }
+  #layar-judul .kontrol { font-size: 18px; margin-top: 14px; }
+  #judul-harga { margin-top: 20px; font-size: 22px; font-weight: 800; }
   #judul-harga .tiket { display: inline-block; margin: 0 10px; padding: 6px 12px; border-radius: 8px; background: #16283f; }
   #judul-harga .naik { color: #2fd27d; }
   #judul-harga .turun { color: #ff6b6b; }
 
   /* ---- Layar akhir hari & akhir permainan ---- */
-  .layar-tengah { text-align: center; padding-top: 90px; }
+  .layar-tengah { text-align: center; padding-top: 20px; }
   .layar-tengah h1 { font-size: 72px; font-weight: 900; }
   .layar-tengah h1.menang { color: #2fd27d; }
   .layar-tengah h1.kalah { color: #ff6b6b; }
@@ -126,8 +130,13 @@
 
 <!-- Layar judul / cara bermain -->
 <section id="layar-judul" class="layar">
-  <h1>PASAR HURUF</h1>
-  <p class="tagline">Bursa kata Indonesia — <span>huruf diperdagangkan seperti saham.</span></p>
+  <div class="judul-hero">
+    <div class="judul-teks">
+      <h1>PASAR HURUF</h1>
+      <p class="tagline">Bursa kata Indonesia — <span>huruf diperdagangkan seperti saham.</span></p>
+    </div>
+    <img class="maskot-judul" src="assets/guru-pixel.webp" alt="Pixel Pak Guru, maskot Pasar Huruf" width="168" height="191">
+  </div>
   <div class="aturan">
     <div class="kartu"><div class="nomor">1</div><h3>Rangkai, lalu jual</h3>
       <p>Klik huruf di rakmu untuk merangkai kata Indonesia, lalu tekan JUAL. Kata dibayar dari harga huruf-hurufnya hari itu. Huruf yang terjual langsung diganti huruf baru.</p></div>
@@ -196,6 +205,7 @@
 
 <!-- Layar akhir permainan -->
 <section id="layar-akhir" class="layar layar-tengah" style="display:none">
+  <img class="maskot-akhir" src="assets/guru-pixel.webp" alt="Pixel Pak Guru, maskot Pasar Huruf" width="110" height="125">
   <h1 id="akhir-judul">MENANG!</h1>
   <p id="akhir-angka"></p>
   <div id="akhir-ledger"></div>
